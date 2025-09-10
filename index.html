@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magazinul Meu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+    .product {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .product h2 {
+      margin-top: 0;
+    }
+    .product button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .product button:hover {
+      background: #218838;
+    }
+    form {
+      display: none;
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Magazinul Meu</h1>
+    <p>Comandă rapid & ușor</p>
+  </header>
+
+  <div class="container">
+    <!-- Produs 1 -->
+    <div class="product">
+      <h2>Produs 1</h2>
+      <p>Descriere scurtă a produsului. Preț: 50 RON</p>
+      <button onclick="showForm('Produs 1 - 50 RON')">Comandă acum</button>
+    </div>
+
+    <!-- Produs 2 -->
+    <div class="product">
+      <h2>Produs 2</h2>
+      <p>Descriere scurtă a produsului. Preț: 80 RON</p>
+      <button onclick="showForm('Produs 2 - 80 RON')">Comandă acum</button>
+    </div>
+
+    <!-- Formular de comandă -->
+    <form action="https://formsubmit.co/nucasialtele@gmail.com" method="POST" id="orderForm">
+      <input type="hidden" name="_subject" value="Nouă comandă din site!">
+      <input type="hidden" name="Produs" id="productField">
+
+      <label>Nume complet</label>
+      <input type="text" name="Nume" required>
+
+      <label>Adresă livrare</label>
+      <textarea name="Adresa" required></textarea>
+
+      <label>Telefon</label>
+      <input type="text" name="Telefon" required>
+
+      <label>Metoda de plată</label>
+      <select name="Plata" required>
+        <option value="Cash la livrare">Cash la livrare</option>
+        <option value="Transfer bancar">Transfer bancar</option>
+        <option value="PayPal">PayPal</option>
+      </select>
+
+      <button type="submit">Trimite comanda</button>
+    </form>
+  </div>
+
+  <script>
+    function showForm(productName) {
+      document.getElementById('orderForm').style.display = 'block';
+      document.getElementById('productField').value = productName;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
